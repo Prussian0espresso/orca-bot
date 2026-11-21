@@ -1,0 +1,25 @@
+# Настройки с токеном бота — НИКОГДА не коммитить
+orca_bot.env
+*.env
+.env*
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Архивы и расчёты, случайно оказавшиеся в папке
+*.zip
+*.out
+*.gbw
+*.hess
+*.tmp
+
+# Редакторы и система
+.vscode/
+.idea/
+*.swp
+.DS_Store
