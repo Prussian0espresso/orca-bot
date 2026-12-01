@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-01
+
+- **Imaginary-frequency restart.** Reading the `.hess` file no longer fails with
+  `invalid literal for int() with base 10: '#'`: ORCA's comment lines after `$normal_modes` are now skipped,
+  so the displaced-geometry restart is created again.
+
 ## 1.0.0 — 2026-11-21
 
 First public release.
