@@ -24,7 +24,7 @@ Usage:   python3 orca_bot.py            (with window)
          python3 orca_bot.py --no-gui   (headless: ssh, systemd)
          python3 orca_bot.py --setup    (open the setup window)
 """
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 import argparse
 import csv
@@ -1222,6 +1222,8 @@ def read_hess(path):
             i += 2
             while i < len(lines) and not lines[i].strip().startswith("$"):
                 t = lines[i].split()
+                if t and t[0].startswith("#"):          # ORCA comments ("# The atoms: ...")
+                    t = []
                 if t and all(re.fullmatch(r"-?\d+", x) for x in t):
                     cols = [int(x) for x in t]           # a row of mode numbers
                 elif t and cols is not None:
